@@ -1,8 +1,16 @@
+const photoDir=location.hostname==='kingtingweng.github.io' && /^\/coffee\/[^/]*$/.test(location.pathname)?'':'assets/'
+document.addEventListener('error',event=>{
+  const el=event.target
+  if(el instanceof HTMLImageElement && !el.dataset.retried){
+    el.dataset.retried='1'
+    el.src=(photoDir?'':'assets/')+el.src.split('/').pop()
+  }
+},true)
 const page=+document.body.dataset.page,files='index story menu space news booking contact'.split(' '),langs=['zh-Hant','en','ja'],q=s=>document.querySelector(s)
 function saved(k,v){try{if(v!=null)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}}
 let lang=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')||saved('language'))),views=Number(saved('views')||0)+1
 saved('views',views)
-const t=s=>s.split('|')[lang]||s.split('|')[0],names=['首頁|Home|ホーム','品牌故事|Our story|物語','菜單|Menu|メニュー','空間|Space|店内','消息|News|お知らせ','訂位|Reserve|ご予約','聯絡|Contact|アクセス'].map(t),url=i=>files[i]+'.html?lang='+langs[lang],link=(i,label=names[i])=>'<a href="'+url(i)+'" '+(page===i?'aria-current="page"':'')+'>'+label+'</a>',cta=(i,s)=>link(i,t(s)+' <span>⟶</span>'),img=i=>'<img alt="" src="assets/'+i+'.jpg">',logo='<svg width="49" height="48" viewBox="0 0 50 48" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M12 25a13 13 0 0 1 26 0M3 27Q14 22 25 27T47 27M5 32Q14 27 25 32T45 32M10 37Q17 34 25 37T40 37M25 3v6M13 6l3 5M37 6l-3 5M4 15l5 3M46 15l-5 3"/></svg><div>LUMI CAFÉ<small>光 嶼 咖 啡</small></div>',demo=t('虛構品牌・課程展示｜無實體店面|Fictional café · Student project · No physical location|架空のカフェ・授業作品・実店舗はありません'),notice=t('每日營業 10:00 – 18:00，週三公休|Open 10:00 – 18:00 except Wednesdays|営業時間 10:00 – 18:00（水曜定休）'),ticker=[notice,t('冬季限定・黑糖燕麥拿鐵|Winter special · Brown sugar oat latte|冬限定・黒糖オーツラテ'),demo].join('　　 ✳ 　　 ')+'　　 ✳ 　　 '
+const t=s=>s.split('|')[lang]||s.split('|')[0],names=['首頁|Home|ホーム','品牌故事|Our story|物語','菜單|Menu|メニュー','空間|Space|店内','消息|News|お知らせ','訂位|Reserve|ご予約','聯絡|Contact|アクセス'].map(t),url=i=>files[i]+'.html?lang='+langs[lang],link=(i,label=names[i])=>'<a href="'+url(i)+'" '+(page===i?'aria-current="page"':'')+'>'+label+'</a>',cta=(i,s)=>link(i,t(s)+' <span>⟶</span>'),img=i=>'<img alt="" src="'+photoDir+i+'.jpg">',logo='<svg width="49" height="48" viewBox="0 0 50 48" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M12 25a13 13 0 0 1 26 0M3 27Q14 22 25 27T47 27M5 32Q14 27 25 32T45 32M10 37Q17 34 25 37T40 37M25 3v6M13 6l3 5M37 6l-3 5M4 15l5 3M46 15l-5 3"/></svg><div>LUMI CAFÉ<small>光 嶼 咖 啡</small></div>',demo=t('虛構品牌・課程展示｜無實體店面|Fictional café · Student project · No physical location|架空のカフェ・授業作品・実店舗はありません'),notice=t('每日營業 10:00 – 18:00，週三公休|Open 10:00 – 18:00 except Wednesdays|営業時間 10:00 – 18:00（水曜定休）'),ticker=[notice,t('冬季限定・黑糖燕麥拿鐵|Winter special · Brown sugar oat latte|冬限定・黒糖オーツラテ'),demo].join('　　 ✳ 　　 ')+'　　 ✳ 　　 '
 document.documentElement.lang=langs[lang];document.title=names[page]+' ｜ LUMI CAFÉ 光嶼咖啡'
 const items=[
 [4,1,160,'光嶼拿鐵|Lumi latte|光嶼ラテ','堅果、焦糖、鮮乳|Hazelnut notes, caramel, fresh milk|ナッツ、キャラメル、ミルク'],
